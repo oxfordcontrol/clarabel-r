@@ -24,7 +24,7 @@ Suggests:
     rmarkdown,
     tinytest
 VignetteBuilder: knitr
-SystemRequirements: Cargo (Rust's package manager), rustc (>= 1.70.0), and GNU Make
+SystemRequirements: Cargo (Rust's package manager), rustc (>= 1.82.0), and GNU Make
 Imports:
     cli,
     methods
