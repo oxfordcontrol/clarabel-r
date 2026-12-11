@@ -1,9 +1,9 @@
 [source.crates-io]
 replace-with = "vendored-sources"
 
-[source."git+https://github.com/bnaras/r-src?rev=03e133e1947cf96829f28bd3ebbd906391523dc2"]
-git = "https://github.com/bnaras/r-src"
-rev = "03e133e1947cf96829f28bd3ebbd906391523dc2"
+[source."git+https://github.com/bnaras/Clarabel.rs?rev=303537b60c5db1abe4ac5fbde42c6db757010dc9"]
+git = "https://github.com/bnaras/Clarabel.rs"
+rev = "303537b60c5db1abe4ac5fbde42c6db757010dc9"
 replace-with = "vendored-sources"
 
 [source.vendored-sources]

@@ -1,3 +1,17 @@
+# clarabel 0.11.4
+
+- Windows: link against `synchronization`, which Rust 1.100 needs; the
+  package failed to build there without it.
+- WebAssembly (webR): the package now builds and passes its tests.
+- Semidefinite programs: Fortran's hidden string lengths are now passed to
+  R's BLAS and LAPACK. The bundled `Clarabel.rs` is v0.11.1 with this one
+  change on top, proposed upstream as
+  <https://github.com/oxfordcontrol/Clarabel.rs/pull/253>.
+- Upgraded the `savvy` crate from 0.9.2 to 0.11.0 and `r-src` to the 0.2.2
+  release on crates.io.
+- Rust 1.82 or later is now required, which the dependency crates already
+  needed.
+
 # clarabel 0.11.3
 
 - `clarabel_control()` defaults now match `Clarabel.rs` exactly. Several
