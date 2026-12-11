@@ -153,7 +153,7 @@ proc-macro2 (version 1.0.106):
 quote (version 1.0.44):
   David Tolnay
 
-r-src (version 0.2.2):
+r-src (version 0.2.3):
   Balasubramanian Narasimhan
 
 regex-automata (version 0.4.14):

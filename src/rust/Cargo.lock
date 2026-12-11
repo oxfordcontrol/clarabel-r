@@ -351,9 +351,9 @@ dependencies = [
 
 [[package]]
 name = "r-src"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c73a9af69fcd3a5475e13092bad4087c6dfd1c23ca0e77a0291cf2ac3c67fa41"
+checksum = "a46ab1851a855e16b03d93ea62db35a64d09691e8de1f537087924a2eff97b0c"
 
 [[package]]
 name = "regex"

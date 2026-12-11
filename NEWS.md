@@ -7,7 +7,7 @@
   R's BLAS and LAPACK. The bundled `Clarabel.rs` is v0.11.1 with this one
   change on top, proposed upstream as
   <https://github.com/oxfordcontrol/Clarabel.rs/pull/253>.
-- Upgraded the `savvy` crate from 0.9.2 to 0.11.0 and `r-src` to the 0.2.2
+- Upgraded the `savvy` crate from 0.9.2 to 0.11.0 and `r-src` to the 0.2.3
   release on crates.io.
 - Rust 1.82 or later is now required, which the dependency crates already
   needed.
