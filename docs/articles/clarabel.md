@@ -61,7 +61,19 @@ format for both $`P`$ and $`A`$ and will try to convert them if not so.
 
 ### 1.3. Solution
 
-`P`` ``<-`` ``Matrix``::`[`Matrix`](https://rdrr.io/pkg/Matrix/man/Matrix.html)`(``2`` ``*`` `[`c`](https://rdrr.io/r/base/c.html)`(``3``, ``0``, ``0``, ``2``)``, nrow ``=`` ``2``, ncol ``=`` ``2``, sparse ``=`` ``TRUE``)`` ``P`` ``<-`` ``as``(``P``, ``"symmetricMatrix"``)`` ``# P needs to be a symmetric matrix`` ``q`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``-``1``, ``-``4``)`` ``A`` ``<-`` ``Matrix``::`[`Matrix`](https://rdrr.io/pkg/Matrix/man/Matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``1``, ``0``, ``-``1``, ``0``, ``-``2``, ``0``, ``1``, ``0``, ``-``1``)``, ncol ``=`` ``2``, sparse ``=`` ``TRUE``)`` ``b`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``1``, ``1``, ``1``, ``1``)`` ``cones`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``z ``=`` ``1L``, l ``=`` ``4L``)`` ``## 1 equality and 4 inequalities, in order`` ``s`` ``<-`` `[`clarabel`](https://oxfordcontrol.github.io/clarabel-r/reference/clarabel.md)`(``A ``=`` ``A``, b ``=`` ``b``, q ``=`` ``q``, P ``=`` ``P``, cones ``=`` ``cones``)`` `[`cat`](https://rdrr.io/r/base/cat.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"Solution status, description: = (%d, %s)\n"``,`` `` ``s``$``status``, `[`solver_status_descriptions`](https://oxfordcontrol.github.io/clarabel-r/reference/solver_status_descriptions.md)`(``)``[``s``$``status``]``)``)`` ``#> Solution status, description: = (2, Solver terminated with a solution.)`` `[`cat`](https://rdrr.io/r/base/cat.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"Solution: (x1, x2) = (%f, %f)\n"``, ``s``$``x``[``1``]``, ``s``$``x``[``2``]``)``)`` ``#> Solution: (x1, x2) = (0.428571, 0.214286)`
+\
+`P`` ``<-`` ``Matrix``::`[`Matrix`](https://rdrr.io/pkg/Matrix/man/Matrix.html)`(``2`` ``*`` `[`c`](https://rdrr.io/r/base/c.html)`(``3``, ``0``, ``0``, ``2``)``, nrow ``=`` ``2``, ncol ``=`` ``2``, sparse ``=`` ``TRUE``)`\
+`P`` ``<-`` ``as``(``P``, ``"symmetricMatrix"``)``  ``# P needs to be a symmetric matrix`\
+`q`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``-``1``, ``-``4``)`\
+`A`` ``<-`` ``Matrix``::`[`Matrix`](https://rdrr.io/pkg/Matrix/man/Matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``1``, ``0``, ``-``1``, ``0``, ``-``2``, ``0``, ``1``, ``0``, ``-``1``)``, ncol ``=`` ``2``, sparse ``=`` ``TRUE``)`\
+`b`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``1``, ``1``, ``1``, ``1``)`\
+`cones`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``z ``=`` ``1L``, l ``=`` ``4L``)``  ``## 1 equality and 4 inequalities, in order`\
+`s`` ``<-`` `[`clarabel`](https://oxfordcontrol.github.io/clarabel-r/reference/clarabel.md)`(``A ``=`` ``A``, b ``=`` ``b``, q ``=`` ``q``, P ``=`` ``P``, cones ``=`` ``cones``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"Solution status, description: = (%d, %s)\n"``,`\
+`            ``s``$``status``, `[`solver_status_descriptions`](https://oxfordcontrol.github.io/clarabel-r/reference/solver_status_descriptions.md)`(``)``[``s``$``status``]``)``)`\
+`#> Solution status, description: = (2, Solver terminated with a solution.)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"Solution: (x1, x2) = (%f, %f)\n"``, ``s``$``x``[``1``]``, ``s``$``x``[``2``]``)``)`\
+`#> Solution: (x1, x2) = (0.428571, 0.214286)`
 
 ## 2. Basic Second-order Cone Programming Example
 
@@ -102,7 +114,19 @@ which puts our constraint in the form $`b - Ax \in \mathcal{K}_{SOC}`$.
 
 ### 2.3. Solution
 
-`P`` ``<-`` ``Matrix``::`[`Matrix`](https://rdrr.io/pkg/Matrix/man/Matrix.html)`(``2`` ``*`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``0``, ``0``, ``1``)``, nrow ``=`` ``2``, ncol ``=`` ``2``, sparse ``=`` ``TRUE``)`` ``P`` ``<-`` ``as``(``P``, ``"symmetricMatrix"``)`` ``# P needs to be a symmetric matrix`` ``q`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``0``)`` ``A`` ``<-`` ``Matrix``::`[`Matrix`](https://rdrr.io/pkg/Matrix/man/Matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``-``2.0``, ``0``, ``0``, ``0``, ``1.0``)``, nrow ``=`` ``3``, ncol ``=`` ``2``, sparse ``=`` ``TRUE``)`` ``b`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``-``2``, ``-``2``)`` ``cones`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``q ``=`` ``3L``)`` ``s`` ``<-`` `[`clarabel`](https://oxfordcontrol.github.io/clarabel-r/reference/clarabel.md)`(``A ``=`` ``A``, b ``=`` ``b``, q ``=`` ``q``, P ``=`` ``P``, cones ``=`` ``cones``)`` `[`cat`](https://rdrr.io/r/base/cat.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"Solution status, description: = (%d, %s)\n"``,`` `` ``s``$``status``, `[`solver_status_descriptions`](https://oxfordcontrol.github.io/clarabel-r/reference/solver_status_descriptions.md)`(``)``[``s``$``status``]``)``)`` ``#> Solution status, description: = (2, Solver terminated with a solution.)`` `[`cat`](https://rdrr.io/r/base/cat.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"Solution (x1, x2) = (%f, %f)\n"``, ``s``$``x``[``1``]``, ``s``$``x``[``2``]``)``)`` ``#> Solution (x1, x2) = (1.000000, -1.000000)`
+\
+`P`` ``<-`` ``Matrix``::`[`Matrix`](https://rdrr.io/pkg/Matrix/man/Matrix.html)`(``2`` ``*`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``0``, ``0``, ``1``)``, nrow ``=`` ``2``, ncol ``=`` ``2``, sparse ``=`` ``TRUE``)`\
+`P`` ``<-`` ``as``(``P``, ``"symmetricMatrix"``)`` ``# P needs to be a symmetric matrix`\
+`q`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``0``)`\
+`A`` ``<-`` ``Matrix``::`[`Matrix`](https://rdrr.io/pkg/Matrix/man/Matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``-``2.0``, ``0``, ``0``, ``0``, ``1.0``)``, nrow ``=`` ``3``, ncol ``=`` ``2``, sparse ``=`` ``TRUE``)`\
+`b`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``-``2``, ``-``2``)`\
+`cones`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``q ``=`` ``3L``)`\
+`s`` ``<-`` `[`clarabel`](https://oxfordcontrol.github.io/clarabel-r/reference/clarabel.md)`(``A ``=`` ``A``, b ``=`` ``b``, q ``=`` ``q``, P ``=`` ``P``, cones ``=`` ``cones``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"Solution status, description: = (%d, %s)\n"``,`\
+`            ``s``$``status``, `[`solver_status_descriptions`](https://oxfordcontrol.github.io/clarabel-r/reference/solver_status_descriptions.md)`(``)``[``s``$``status``]``)``)`\
+`#> Solution status, description: = (2, Solver terminated with a solution.)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"Solution (x1, x2) = (%f, %f)\n"``, ``s``$``x``[``1``]``, ``s``$``x``[``2``]``)``)`\
+`#> Solution (x1, x2) = (1.000000, -1.000000)`
 
 ## 3. Semidefinite Cone Programming
 
@@ -192,7 +216,32 @@ So the cone definition that Clarabel uses is
 Below are two functions to implement both $`\text{vec}`$ and
 $`\text{mat}`$.
 
-`#' Return an vectorization of symmetric matrix using the upper triangular part,`` ``#' still in column order.`` ``#' @param S a symmetric matrix`` ``#' @return vector of values`` ``vec`` ``<-`` ``function``(``S``)`` ``{`` `` ``n`` ``<-`` `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``S``)`` `` ``sqrt2`` ``<-`` `[`sqrt`](https://rdrr.io/r/base/MathFun.html)`(``2.0``)`` `` ``upper_tri`` ``<-`` `[`upper.tri`](https://rdrr.io/r/base/lower.tri.html)`(``S``, diag ``=`` ``FALSE``)`` `` ``S``[``upper_tri``]`` ``<-`` ``S``[``upper_tri``]`` ``*`` ``sqrt2`` `` ``S``[`[`upper.tri`](https://rdrr.io/r/base/lower.tri.html)`(``S``, diag ``=`` ``TRUE``)``]`` ``}`` `` ``#' Return the symmetric matrix from the [vec] vectorization`` ``#' @param v a vector`` ``#' @return a symmetric matrix`` ``mat`` ``<-`` ``function``(``v``)`` ``{`` `` ``n`` ``<-`` ``(`[`sqrt`](https://rdrr.io/r/base/MathFun.html)`(``8`` ``*`` `[`length`](https://rdrr.io/r/base/length.html)`(``v``)`` ``+`` ``1``)`` ``-`` ``1``)`` ``/`` ``2`` `` ``sqrt2`` ``<-`` `[`sqrt`](https://rdrr.io/r/base/MathFun.html)`(``2.0``)`` `` ``S`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``0``, ``n``, ``n``)`` `` ``upper_tri`` ``<-`` `[`upper.tri`](https://rdrr.io/r/base/lower.tri.html)`(``S``, diag ``=`` ``TRUE``)`` `` ``S``[``upper_tri``]`` ``<-`` ``v`` ``/`` ``sqrt2`` `` ``S`` ``<-`` ``S`` ``+`` `[`t`](https://rdrr.io/r/base/t.html)`(``S``)`` `` `[`diag`](https://rdrr.io/r/base/diag.html)`(``S``)`` ``<-`` `[`diag`](https://rdrr.io/r/base/diag.html)`(``S``)`` ``/`` `[`sqrt`](https://rdrr.io/r/base/MathFun.html)`(``2``)`` `` ``S`` ``}`
+\
+`#' Return an vectorization of symmetric matrix using the upper triangular part,`\
+`#' still in column order.`\
+`#' @param S a symmetric matrix`\
+`#' @return vector of values`\
+`vec`` ``<-`` ``function``(``S``)`` ``{`\
+`  ``n`` ``<-`` `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``S``)`\
+`  ``sqrt2`` ``<-`` `[`sqrt`](https://rdrr.io/r/base/MathFun.html)`(``2.0``)`\
+`  ``upper_tri`` ``<-`` `[`upper.tri`](https://rdrr.io/r/base/lower.tri.html)`(``S``, diag ``=`` ``FALSE``)`\
+`  ``S``[``upper_tri``]`` ``<-`` ``S``[``upper_tri``]`` ``*`` ``sqrt2`\
+`  ``S``[`[`upper.tri`](https://rdrr.io/r/base/lower.tri.html)`(``S``, diag ``=`` ``TRUE``)``]`\
+`}`\
+\
+`#' Return the symmetric matrix from the [vec] vectorization`\
+`#' @param v a vector`\
+`#' @return a symmetric matrix`\
+`mat`` ``<-`` ``function``(``v``)`` ``{`\
+`  ``n`` ``<-`` ``(`[`sqrt`](https://rdrr.io/r/base/MathFun.html)`(``8`` ``*`` `[`length`](https://rdrr.io/r/base/length.html)`(``v``)`` ``+`` ``1``)`` ``-`` ``1``)`` ``/`` ``2`\
+`  ``sqrt2`` ``<-`` `[`sqrt`](https://rdrr.io/r/base/MathFun.html)`(``2.0``)`\
+`  ``S`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``0``, ``n``, ``n``)`\
+`  ``upper_tri`` ``<-`` `[`upper.tri`](https://rdrr.io/r/base/lower.tri.html)`(``S``, diag ``=`` ``TRUE``)`\
+`  ``S``[``upper_tri``]`` ``<-`` ``v`` ``/`` ``sqrt2`\
+`  ``S`` ``<-`` ``S`` ``+`` `[`t`](https://rdrr.io/r/base/t.html)`(``S``)`\
+`  `[`diag`](https://rdrr.io/r/base/diag.html)`(``S``)`` ``<-`` `[`diag`](https://rdrr.io/r/base/diag.html)`(``S``)`` ``/`` `[`sqrt`](https://rdrr.io/r/base/MathFun.html)`(``2``)`\
+`  ``S`\
+`}`
 
 ### 3.1. Example
 
@@ -271,7 +320,31 @@ We have two such constraints and will therefore construct the vectors
 for both cones in order and specify the appropriate dimensions, 2 and 3,
 respectively.
 
-`q`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``-``1``, ``1``)`` ``# objective: x_1 - x2 + x_3`` ``A11`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``-``7``, ``-``11``, ``-``11``, ``3``)``, nrow ``=`` ``2``)`` ``A12`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``7``, ``-``18``, ``-``18``, ``8``)``, nrow ``=`` ``2``)`` ``A13`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``-``2``, ``-``8``, ``-``8``, ``1``)``, nrow ``=`` ``2``)`` `` ``A21`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``-``21``, ``-``11``, ``0``, ``-``11``, ``10``, ``8``, ``0``, ``8``, ``5``)``, nrow ``=`` ``3``)`` ``A22`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``10``, ``16``, ``10``, ``-``10``, ``-``10``, ``16``, ``-``10``, ``3``)``, nrow ``=`` ``3``)`` ``A23`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``-``5``, ``2``, ``-``17``, ``2``, ``-``6``, ``8``, ``-``17``, ``8``, ``6``)``, nrow ``=`` ``3``)`` `` ``B1`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``33``, ``-``9``, ``-``9``, ``26``)``, nrow ``=`` ``2``)`` ``B2`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``14``, ``9``, ``40``, ``9``, ``91``, ``10``, ``40``, ``10``, ``15``)``, nrow ``=`` ``3``)`` `` ``A`` ``<-`` `[`rbind`](https://rdrr.io/r/base/cbind.html)`(`` `` `[`cbind`](https://rdrr.io/r/base/cbind.html)`(``vec``(``A11``)``, ``vec``(``A12``)``, ``vec``(``A13``)``)``, ``# first psd constraint`` `` `[`cbind`](https://rdrr.io/r/base/cbind.html)`(``vec``(``A21``)``, ``vec``(``A22``)``, ``vec``(``A23``)``)`` ``# second psd constraint`` ``)`` ``b`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``vec``(``B1``)``, ``vec``(``B2``)``)`` ``# stack both psd constraints`` ``cones`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``s ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2``, ``3``)``)`` ``# cone dimensions`` ``s`` ``<-`` `[`clarabel`](https://oxfordcontrol.github.io/clarabel-r/reference/clarabel.md)`(``A ``=`` ``A``, b ``=`` ``b``, q ``=`` ``q``, cones ``=`` ``cones``)`` `[`cat`](https://rdrr.io/r/base/cat.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"Solution status, description: = (%d, %s)\n"``,`` `` ``s``$``status``, `[`solver_status_descriptions`](https://oxfordcontrol.github.io/clarabel-r/reference/solver_status_descriptions.md)`(``)``[``s``$``status``]``)``)`` ``#> Solution status, description: = (2, Solver terminated with a solution.)`` `[`cat`](https://rdrr.io/r/base/cat.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"Solution (x1, x2, x3) = (%f, %f, %f)\n"``, ``s``$``x``[``1``]``, ``s``$``x``[``2``]``, ``s``$``x``[``3``]``)``)`` ``#> Solution (x1, x2, x3) = (-0.367746, 1.898333, -0.887466)`
+\
+`q`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``-``1``, ``1``)`` ``# objective: x_1 - x2 + x_3`\
+`A11`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``-``7``, ``-``11``, ``-``11``, ``3``)``, nrow ``=`` ``2``)`\
+`A12`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``7``, ``-``18``, ``-``18``, ``8``)``, nrow ``=`` ``2``)`\
+`A13`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``-``2``, ``-``8``, ``-``8``, ``1``)``, nrow ``=`` ``2``)`\
+\
+`A21`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``-``21``, ``-``11``, ``0``, ``-``11``, ``10``, ``8``, ``0``, ``8``, ``5``)``, nrow ``=`` ``3``)`\
+`A22`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``10``, ``16``, ``10``, ``-``10``, ``-``10``, ``16``, ``-``10``, ``3``)``, nrow ``=`` ``3``)`\
+`A23`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``-``5``, ``2``, ``-``17``, ``2``, ``-``6``, ``8``, ``-``17``, ``8``, ``6``)``, nrow ``=`` ``3``)`\
+\
+`B1`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``33``, ``-``9``, ``-``9``, ``26``)``, nrow ``=`` ``2``)`\
+`B2`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``14``, ``9``, ``40``, ``9``, ``91``, ``10``, ``40``, ``10``, ``15``)``, nrow ``=`` ``3``)`\
+\
+`A`` ``<-`` `[`rbind`](https://rdrr.io/r/base/cbind.html)`(`\
+`  `[`cbind`](https://rdrr.io/r/base/cbind.html)`(``vec``(``A11``)``, ``vec``(``A12``)``, ``vec``(``A13``)``)``, ``# first psd constraint`\
+`  `[`cbind`](https://rdrr.io/r/base/cbind.html)`(``vec``(``A21``)``, ``vec``(``A22``)``, ``vec``(``A23``)``)``  ``# second psd constraint`\
+`)`\
+`b`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``vec``(``B1``)``, ``vec``(``B2``)``)`` ``# stack both psd constraints`\
+`cones`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``s ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2``, ``3``)``)`` ``# cone dimensions`\
+`s`` ``<-`` `[`clarabel`](https://oxfordcontrol.github.io/clarabel-r/reference/clarabel.md)`(``A ``=`` ``A``, b ``=`` ``b``, q ``=`` ``q``, cones ``=`` ``cones``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"Solution status, description: = (%d, %s)\n"``,`\
+`            ``s``$``status``, `[`solver_status_descriptions`](https://oxfordcontrol.github.io/clarabel-r/reference/solver_status_descriptions.md)`(``)``[``s``$``status``]``)``)`\
+`#> Solution status, description: = (2, Solver terminated with a solution.)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"Solution (x1, x2, x3) = (%f, %f, %f)\n"``, ``s``$``x``[``1``]``, ``s``$``x``[``2``]``, ``s``$``x``[``3``]``)``)`\
+`#> Solution (x1, x2, x3) = (-0.367746, 1.898333, -0.887466)`
 
 ### 3.2. Chordal Decomposition of Sparse Semidefinite Programs
 
@@ -287,7 +360,42 @@ $`F_0 + \sum_i x_i F_i \succeq 0`$ in which every data matrix is banded
 with half-bandwidth 2. A banded pattern is chordal, with cliques of size
 3, so an $`n \times n`$ cone decomposes into roughly $`n`$ tiny ones.
 
-`banded_sdp`` ``<-`` ``function``(``n``, ``w`` ``=`` ``2``, ``m`` ``=`` ``5``, ``seed`` ``=`` ``7``)`` ``{`` `` ``band_sym`` ``<-`` ``function``(``s``)`` ``{`` `` `[`set.seed`](https://rdrr.io/r/base/Random.html)`(``s``)`` `` ``M`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``0``, ``n``, ``n``)`` `` ``for`` ``(``i`` ``in`` `[`seq_len`](https://rdrr.io/r/base/seq.html)`(``n``)``)`` `` ``for`` ``(``j`` ``in`` ``i``:`[`min`](https://rdrr.io/r/base/Extremes.html)`(``i`` ``+`` ``w``, ``n``)``)`` ``M``[``i``, ``j``]`` ``<-`` ``M``[``j``, ``i``]`` ``<-`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``1``)`` `` ``M`` `` ``}`` `` ``Fs`` ``<-`` `[`lapply`](https://rdrr.io/r/base/lapply.html)`(`[`seq_len`](https://rdrr.io/r/base/seq.html)`(``m``)``, ``function``(``k``)`` ``band_sym``(``1000`` ``*`` ``seed`` ``+`` ``k``)``)`` `` ``F0`` ``<-`` ``band_sym``(``1000`` ``*`` ``seed`` ``+`` ``m`` ``+`` ``1``)`` `` ``## shift F0 so that x = 0 is strictly feasible`` `` ``F0`` ``<-`` ``F0`` ``+`` `[`diag`](https://rdrr.io/r/base/diag.html)`(``n``)`` ``*`` ``(`[`abs`](https://rdrr.io/r/base/MathFun.html)`(`[`min`](https://rdrr.io/r/base/Extremes.html)`(`[`eigen`](https://rdrr.io/r/base/eigen.html)`(``F0``, only.values ``=`` ``TRUE``)``$``values``)``)`` ``+`` ``1``)`` `` `[`list`](https://rdrr.io/r/base/list.html)`(``A ``=`` ``-`[`do.call`](https://rdrr.io/r/base/do.call.html)`(``cbind``, `[`lapply`](https://rdrr.io/r/base/lapply.html)`(``Fs``, ``vec``)``)``,`` `` b ``=`` ``vec``(``F0``)``,`` `` q ``=`` `[`vapply`](https://rdrr.io/r/base/lapply.html)`(``Fs``, ``function``(``Fi``)`` `[`sum`](https://rdrr.io/r/base/sum.html)`(`[`diag`](https://rdrr.io/r/base/diag.html)`(``Fi``)``)``, `[`numeric`](https://rdrr.io/r/base/numeric.html)`(``1``)``)``,`` `` cones ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``s ``=`` `[`as.integer`](https://rdrr.io/r/base/integer.html)`(``n``)``)``)`` ``}`` `` ``solve_timed`` ``<-`` ``function``(``p``, ``chordal``)`` ``{`` `` ``ctrl`` ``<-`` `[`clarabel_control`](https://oxfordcontrol.github.io/clarabel-r/reference/clarabel_control.md)`(``verbose ``=`` ``FALSE``,`` `` chordal_decomposition_enable ``=`` ``chordal``)`` `` ``elapsed`` ``<-`` `[`system.time`](https://rdrr.io/r/base/system.time.html)`(`` `` ``s`` ``<-`` `[`clarabel`](https://oxfordcontrol.github.io/clarabel-r/reference/clarabel.md)`(``A ``=`` ``p``$``A``, b ``=`` ``p``$``b``, q ``=`` ``p``$``q``, cones ``=`` ``p``$``cones``, control ``=`` ``ctrl``)`` `` ``)``[[``"elapsed"``]``]`` `` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``chordal ``=`` ``chordal``,`` `` seconds ``=`` `[`unname`](https://rdrr.io/r/base/unname.html)`(``elapsed``)``,`` `` status ``=`` `[`names`](https://rdrr.io/r/base/names.html)`(`[`solver_status_descriptions`](https://oxfordcontrol.github.io/clarabel-r/reference/solver_status_descriptions.md)`(``)``)``[``s``$``status``]``,`` `` objective ``=`` ``s``$``obj_val``)`` ``}`` `` ``p40`` ``<-`` ``banded_sdp``(``n ``=`` ``40``)`` `[`rbind`](https://rdrr.io/r/base/cbind.html)`(``solve_timed``(``p40``, ``FALSE``)``, ``solve_timed``(``p40``, ``TRUE``)``)`` ``#> chordal seconds status objective`` ``#> 1 FALSE 0.473 AlmostSolved -6.603129`` ``#> 2 TRUE 0.003 Solved -6.603129`
+\
+`banded_sdp`` ``<-`` ``function``(``n``, ``w`` ``=`` ``2``, ``m`` ``=`` ``5``, ``seed`` ``=`` ``7``)`` ``{`\
+`  ``band_sym`` ``<-`` ``function``(``s``)`` ``{`\
+`    `[`set.seed`](https://rdrr.io/r/base/Random.html)`(``s``)`\
+`    ``M`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``0``, ``n``, ``n``)`\
+`    ``for`` ``(``i`` ``in`` `[`seq_len`](https://rdrr.io/r/base/seq.html)`(``n``)``)`\
+`      ``for`` ``(``j`` ``in`` ``i``:`[`min`](https://rdrr.io/r/base/Extremes.html)`(``i`` ``+`` ``w``, ``n``)``)`` ``M``[``i``, ``j``]`` ``<-`` ``M``[``j``, ``i``]`` ``<-`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``1``)`\
+`    ``M`\
+`  ``}`\
+`  ``Fs`` ``<-`` `[`lapply`](https://rdrr.io/r/base/lapply.html)`(`[`seq_len`](https://rdrr.io/r/base/seq.html)`(``m``)``, ``function``(``k``)`` ``band_sym``(``1000`` ``*`` ``seed`` ``+`` ``k``)``)`\
+`  ``F0`` ``<-`` ``band_sym``(``1000`` ``*`` ``seed`` ``+`` ``m`` ``+`` ``1``)`\
+`  ``## shift F0 so that x = 0 is strictly feasible`\
+`  ``F0`` ``<-`` ``F0`` ``+`` `[`diag`](https://rdrr.io/r/base/diag.html)`(``n``)`` ``*`` ``(`[`abs`](https://rdrr.io/r/base/MathFun.html)`(`[`min`](https://rdrr.io/r/base/Extremes.html)`(`[`eigen`](https://rdrr.io/r/base/eigen.html)`(``F0``, only.values ``=`` ``TRUE``)``$``values``)``)`` ``+`` ``1``)`\
+`  `[`list`](https://rdrr.io/r/base/list.html)`(``A ``=`` ``-`[`do.call`](https://rdrr.io/r/base/do.call.html)`(``cbind``, `[`lapply`](https://rdrr.io/r/base/lapply.html)`(``Fs``, ``vec``)``)``,`\
+`       b ``=`` ``vec``(``F0``)``,`\
+`       q ``=`` `[`vapply`](https://rdrr.io/r/base/lapply.html)`(``Fs``, ``function``(``Fi``)`` `[`sum`](https://rdrr.io/r/base/sum.html)`(`[`diag`](https://rdrr.io/r/base/diag.html)`(``Fi``)``)``, `[`numeric`](https://rdrr.io/r/base/numeric.html)`(``1``)``)``,`\
+`       cones ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``s ``=`` `[`as.integer`](https://rdrr.io/r/base/integer.html)`(``n``)``)``)`\
+`}`\
+\
+`solve_timed`` ``<-`` ``function``(``p``, ``chordal``)`` ``{`\
+`  ``ctrl`` ``<-`` `[`clarabel_control`](https://oxfordcontrol.github.io/clarabel-r/reference/clarabel_control.md)`(``verbose ``=`` ``FALSE``,`\
+`                           chordal_decomposition_enable ``=`` ``chordal``)`\
+`  ``elapsed`` ``<-`` `[`system.time`](https://rdrr.io/r/base/system.time.html)`(`\
+`    ``s`` ``<-`` `[`clarabel`](https://oxfordcontrol.github.io/clarabel-r/reference/clarabel.md)`(``A ``=`` ``p``$``A``, b ``=`` ``p``$``b``, q ``=`` ``p``$``q``, cones ``=`` ``p``$``cones``, control ``=`` ``ctrl``)`\
+`  ``)``[[``"elapsed"``]``]`\
+`  `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``chordal ``=`` ``chordal``,`\
+`             seconds ``=`` `[`unname`](https://rdrr.io/r/base/unname.html)`(``elapsed``)``,`\
+`             status ``=`` `[`names`](https://rdrr.io/r/base/names.html)`(`[`solver_status_descriptions`](https://oxfordcontrol.github.io/clarabel-r/reference/solver_status_descriptions.md)`(``)``)``[``s``$``status``]``,`\
+`             objective ``=`` ``s``$``obj_val``)`\
+`}`\
+\
+`p40`` ``<-`` ``banded_sdp``(``n ``=`` ``40``)`\
+[`rbind`](https://rdrr.io/r/base/cbind.html)`(``solve_timed``(``p40``, ``FALSE``)``, ``solve_timed``(``p40``, ``TRUE``)``)`\
+`#>   chordal seconds       status objective`\
+`#> 1   FALSE   0.431 AlmostSolved -6.603129`\
+`#> 2    TRUE   0.003       Solved -6.603129`
 
 Two things are worth reading off that comparison. The decomposed solve
 is faster by more than two orders of magnitude, and the two solves do
@@ -363,11 +471,46 @@ $`\begin{bmatrix} 40 & -12 \\ -12 & 30 \end{bmatrix}`$.
 First, we set up and solve the original problem using a persistent
 solver.
 
-`q_sdp`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``-``1``, ``1``)`` ``A11`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``-``7``, ``-``11``, ``-``11``, ``3``)``, nrow ``=`` ``2``)`` ``A12`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``7``, ``-``18``, ``-``18``, ``8``)``, nrow ``=`` ``2``)`` ``A13`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``-``2``, ``-``8``, ``-``8``, ``1``)``, nrow ``=`` ``2``)`` `` ``A21`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``-``21``, ``-``11``, ``0``, ``-``11``, ``10``, ``8``, ``0``, ``8``, ``5``)``, nrow ``=`` ``3``)`` ``A22`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``10``, ``16``, ``10``, ``-``10``, ``-``10``, ``16``, ``-``10``, ``3``)``, nrow ``=`` ``3``)`` ``A23`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``-``5``, ``2``, ``-``17``, ``2``, ``-``6``, ``8``, ``-``17``, ``8``, ``6``)``, nrow ``=`` ``3``)`` `` ``B1`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``33``, ``-``9``, ``-``9``, ``26``)``, nrow ``=`` ``2``)`` ``B2`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``14``, ``9``, ``40``, ``9``, ``91``, ``10``, ``40``, ``10``, ``15``)``, nrow ``=`` ``3``)`` `` ``A_sdp`` ``<-`` `[`rbind`](https://rdrr.io/r/base/cbind.html)`(`` `` `[`cbind`](https://rdrr.io/r/base/cbind.html)`(``vec``(``A11``)``, ``vec``(``A12``)``, ``vec``(``A13``)``)``,`` `` `[`cbind`](https://rdrr.io/r/base/cbind.html)`(``vec``(``A21``)``, ``vec``(``A22``)``, ``vec``(``A23``)``)`` ``)`` ``b_sdp`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``vec``(``B1``)``, ``vec``(``B2``)``)`` ``cones_sdp`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``s ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2``, ``3``)``)`` `` ``## Create a persistent solver with updates enabled`` ``ctrl`` ``<-`` `[`clarabel_control`](https://oxfordcontrol.github.io/clarabel-r/reference/clarabel_control.md)`(``presolve_enable ``=`` ``FALSE``, verbose ``=`` ``FALSE``)`` ``solver`` ``<-`` `[`clarabel_solver`](https://oxfordcontrol.github.io/clarabel-r/reference/clarabel_solver.md)`(``A ``=`` ``A_sdp``, b ``=`` ``b_sdp``, q ``=`` ``q_sdp``, cones ``=`` ``cones_sdp``, control ``=`` ``ctrl``)`` `[`solver_is_update_allowed`](https://oxfordcontrol.github.io/clarabel-r/reference/solver_is_update_allowed.md)`(``solver``)`` ``# should be TRUE`` ``#> [1] TRUE`` ``sol1`` ``<-`` `[`solver_solve`](https://oxfordcontrol.github.io/clarabel-r/reference/solver_solve.md)`(``solver``)`` `[`cat`](https://rdrr.io/r/base/cat.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"Original solution (x1, x2, x3) = (%f, %f, %f)\n"``,`` `` ``sol1``$``x``[``1``]``, ``sol1``$``x``[``2``]``, ``sol1``$``x``[``3``]``)``)`` ``#> Original solution (x1, x2, x3) = (-0.367746, 1.898333, -0.887466)`
+\
+`q_sdp`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``-``1``, ``1``)`\
+`A11`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``-``7``, ``-``11``, ``-``11``, ``3``)``, nrow ``=`` ``2``)`\
+`A12`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``7``, ``-``18``, ``-``18``, ``8``)``, nrow ``=`` ``2``)`\
+`A13`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``-``2``, ``-``8``, ``-``8``, ``1``)``, nrow ``=`` ``2``)`\
+\
+`A21`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``-``21``, ``-``11``, ``0``, ``-``11``, ``10``, ``8``, ``0``, ``8``, ``5``)``, nrow ``=`` ``3``)`\
+`A22`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``10``, ``16``, ``10``, ``-``10``, ``-``10``, ``16``, ``-``10``, ``3``)``, nrow ``=`` ``3``)`\
+`A23`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``-``5``, ``2``, ``-``17``, ``2``, ``-``6``, ``8``, ``-``17``, ``8``, ``6``)``, nrow ``=`` ``3``)`\
+\
+`B1`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``33``, ``-``9``, ``-``9``, ``26``)``, nrow ``=`` ``2``)`\
+`B2`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``14``, ``9``, ``40``, ``9``, ``91``, ``10``, ``40``, ``10``, ``15``)``, nrow ``=`` ``3``)`\
+\
+`A_sdp`` ``<-`` `[`rbind`](https://rdrr.io/r/base/cbind.html)`(`\
+`  `[`cbind`](https://rdrr.io/r/base/cbind.html)`(``vec``(``A11``)``, ``vec``(``A12``)``, ``vec``(``A13``)``)``,`\
+`  `[`cbind`](https://rdrr.io/r/base/cbind.html)`(``vec``(``A21``)``, ``vec``(``A22``)``, ``vec``(``A23``)``)`\
+`)`\
+`b_sdp`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``vec``(``B1``)``, ``vec``(``B2``)``)`\
+`cones_sdp`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``s ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2``, ``3``)``)`\
+\
+`## Create a persistent solver with updates enabled`\
+`ctrl`` ``<-`` `[`clarabel_control`](https://oxfordcontrol.github.io/clarabel-r/reference/clarabel_control.md)`(``presolve_enable ``=`` ``FALSE``, verbose ``=`` ``FALSE``)`\
+`solver`` ``<-`` `[`clarabel_solver`](https://oxfordcontrol.github.io/clarabel-r/reference/clarabel_solver.md)`(``A ``=`` ``A_sdp``, b ``=`` ``b_sdp``, q ``=`` ``q_sdp``, cones ``=`` ``cones_sdp``, control ``=`` ``ctrl``)`\
+[`solver_is_update_allowed`](https://oxfordcontrol.github.io/clarabel-r/reference/solver_is_update_allowed.md)`(``solver``)``  ``# should be TRUE`\
+`#> [1] TRUE`\
+`sol1`` ``<-`` `[`solver_solve`](https://oxfordcontrol.github.io/clarabel-r/reference/solver_solve.md)`(``solver``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"Original solution (x1, x2, x3) = (%f, %f, %f)\n"``,`\
+`            ``sol1``$``x``[``1``]``, ``sol1``$``x``[``2``]``, ``sol1``$``x``[``3``]``)``)`\
+`#> Original solution (x1, x2, x3) = (-0.367746, 1.898333, -0.887466)`
 
 Now update the constraint with the new $`B_1`$ and re-solve.
 
-`B1_new`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``40``, ``-``12``, ``-``12``, ``30``)``, nrow ``=`` ``2``)`` ``b_sdp_new`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``vec``(``B1_new``)``, ``vec``(``B2``)``)`` ``# only B1 changes`` `[`solver_update`](https://oxfordcontrol.github.io/clarabel-r/reference/solver_update.md)`(``solver``, b ``=`` ``b_sdp_new``)`` ``sol2`` ``<-`` `[`solver_solve`](https://oxfordcontrol.github.io/clarabel-r/reference/solver_solve.md)`(``solver``)`` `[`cat`](https://rdrr.io/r/base/cat.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"Updated solution (x1, x2, x3) = (%f, %f, %f)\n"``,`` `` ``sol2``$``x``[``1``]``, ``sol2``$``x``[``2``]``, ``sol2``$``x``[``3``]``)``)`` ``#> Updated solution (x1, x2, x3) = (-0.404810, 2.166303, -0.649288)`
+\
+`B1_new`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``40``, ``-``12``, ``-``12``, ``30``)``, nrow ``=`` ``2``)`\
+`b_sdp_new`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``vec``(``B1_new``)``, ``vec``(``B2``)``)``  ``# only B1 changes`\
+[`solver_update`](https://oxfordcontrol.github.io/clarabel-r/reference/solver_update.md)`(``solver``, b ``=`` ``b_sdp_new``)`\
+`sol2`` ``<-`` `[`solver_solve`](https://oxfordcontrol.github.io/clarabel-r/reference/solver_solve.md)`(``solver``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"Updated solution  (x1, x2, x3) = (%f, %f, %f)\n"``,`\
+`            ``sol2``$``x``[``1``]``, ``sol2``$``x``[``2``]``, ``sol2``$``x``[``3``]``)``)`\
+`#> Updated solution  (x1, x2, x3) = (-0.404810, 2.166303, -0.649288)`
 
 The solver reuses its internal factorization, making the second solve
 faster than constructing a new solver from scratch.
@@ -404,7 +547,20 @@ verbosity, time limits, and tolerances; see help on
 As an example, in the last problem, we can reduce the number of
 iterations.
 
-`P`` ``<-`` ``Matrix``::`[`Matrix`](https://rdrr.io/pkg/Matrix/man/Matrix.html)`(``2`` ``*`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``0``, ``0``, ``1``)``, nrow ``=`` ``2``, ncol ``=`` ``2``, sparse ``=`` ``TRUE``)`` ``P`` ``<-`` ``as``(``P``, ``"symmetricMatrix"``)`` ``# P needs to be a symmetric matrix`` ``q`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``0``)`` ``A`` ``<-`` ``Matrix``::`[`Matrix`](https://rdrr.io/pkg/Matrix/man/Matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``-``2.0``, ``0``, ``0``, ``0``, ``1.0``)``, nrow ``=`` ``3``, ncol ``=`` ``2``, sparse ``=`` ``TRUE``)`` ``b`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``-``2``, ``-``2``)`` ``cones`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``q ``=`` ``3L``)`` ``s`` ``<-`` `[`clarabel`](https://oxfordcontrol.github.io/clarabel-r/reference/clarabel.md)`(``A ``=`` ``A``, b ``=`` ``b``, q ``=`` ``q``, P ``=`` ``P``, cones ``=`` ``cones``,`` `` control ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``max_iter ``=`` ``3``)``)`` ``## Reduced number of iterations`` `[`cat`](https://rdrr.io/r/base/cat.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"Solution status, description: = (%d, %s)\n"``,`` `` ``s``$``status``, `[`solver_status_descriptions`](https://oxfordcontrol.github.io/clarabel-r/reference/solver_status_descriptions.md)`(``)``[``s``$``status``]``)``)`` ``#> Solution status, description: = (5, Solver terminated with a solution (reduced accuracy))`` `[`cat`](https://rdrr.io/r/base/cat.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"Solution (x1, x2) = (%f, %f)\n"``, ``s``$``x``[``1``]``, ``s``$``x``[``2``]``)``)`` ``#> Solution (x1, x2) = (1.000000, -0.999998)`
+\
+`P`` ``<-`` ``Matrix``::`[`Matrix`](https://rdrr.io/pkg/Matrix/man/Matrix.html)`(``2`` ``*`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``0``, ``0``, ``1``)``, nrow ``=`` ``2``, ncol ``=`` ``2``, sparse ``=`` ``TRUE``)`\
+`P`` ``<-`` ``as``(``P``, ``"symmetricMatrix"``)`` ``# P needs to be a symmetric matrix`\
+`q`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``0``)`\
+`A`` ``<-`` ``Matrix``::`[`Matrix`](https://rdrr.io/pkg/Matrix/man/Matrix.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``-``2.0``, ``0``, ``0``, ``0``, ``1.0``)``, nrow ``=`` ``3``, ncol ``=`` ``2``, sparse ``=`` ``TRUE``)`\
+`b`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``-``2``, ``-``2``)`\
+`cones`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``q ``=`` ``3L``)`\
+`s`` ``<-`` `[`clarabel`](https://oxfordcontrol.github.io/clarabel-r/reference/clarabel.md)`(``A ``=`` ``A``, b ``=`` ``b``, q ``=`` ``q``, P ``=`` ``P``, cones ``=`` ``cones``,`\
+`              control ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``max_iter ``=`` ``3``)``)`` ``## Reduced number of iterations`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"Solution status, description: = (%d, %s)\n"``,`\
+`            ``s``$``status``, `[`solver_status_descriptions`](https://oxfordcontrol.github.io/clarabel-r/reference/solver_status_descriptions.md)`(``)``[``s``$``status``]``)``)`\
+`#> Solution status, description: = (5, Solver terminated with a solution (reduced accuracy))`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(`[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"Solution (x1, x2) = (%f, %f)\n"``, ``s``$``x``[``1``]``, ``s``$``x``[``2``]``)``)`\
+`#> Solution (x1, x2) = (1.000000, -0.999998)`
 
 Note the different status, which should always be checked in code.
 

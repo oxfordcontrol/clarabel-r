@@ -6,9 +6,9 @@ also solves problems with exponential and power cone constraints. The
 specific problem solved is:
 
 Minimize \$\$\frac{1}{2}x^TPx + q^Tx\$\$ subject to \$\$Ax + s = b\$\$
-\$\$s \in K\$\$ where \\x \in R^n\\, \\s \in R^m\\, \\P = P^T\\ and
-nonnegative-definite, \\q \in R^n\\, \\A \in R^{m\times n}\\, and \\b
-\in R^m\\. The set \\K\\ is a composition of convex cones.
+\$\$s \in K\$\$ where \\(x \in R^n\\), \\(s \in R^m\\), \\(P = P^T\\)
+and nonnegative-definite, \\(q \in R^n\\), \\(A \in R^{m\times n}\\),
+and \\(b \in R^m\\). The set \\(K\\) is a composition of convex cones.
 
 ## Usage
 
@@ -59,7 +59,7 @@ named list of solution vectors x, y, s and information about run
 
 ## Details
 
-The order of the rows in matrix \\A\\ has to correspond to the order
+The order of the rows in matrix \\(A\\) has to correspond to the order
 given in the table “Cone Parameters”, which means means rows
 corresponding to *primal zero cones* should be first, rows corresponding
 to *non-negative cones* second, rows corresponding to *second-order
@@ -92,14 +92,14 @@ definitions are in the vignette.
 |  |  |  |  |  |
 |----|----|----|----|----|
 |  | **Parameter** | **Type** | **Length** | **Description** |
-|  | `z` | integer | \\1\\ | number of primal zero cones (dual free cones), |
+|  | `z` | integer | \\(1\\) | number of primal zero cones (dual free cones), |
 |  |  |  |  | which corresponds to the primal equality constraints |
-|  | `l` | integer | \\1\\ | number of linear cones (non-negative cones) |
-|  | `q` | integer | \\\ge 1\\ | vector of second-order cone sizes |
-|  | `s` | integer | \\\ge 1\\ | vector of positive semidefinite cone sizes |
-|  | `ep` | integer | \\1\\ | number of primal exponential cones |
-|  | `p` | numeric | \\\ge 1\\ | vector of primal power cone parameters |
-|  | `gp` | list | \\\ge 1\\ | list of named lists of two items, `a` : a numeric vector of at least 2 exponent terms in the product summing to 1, and `n` : an integer dimension of generalized power cone parameters |
+|  | `l` | integer | \\(1\\) | number of linear cones (non-negative cones) |
+|  | `q` | integer | \\(\ge 1\\) | vector of second-order cone sizes |
+|  | `s` | integer | \\(\ge 1\\) | vector of positive semidefinite cone sizes |
+|  | `ep` | integer | \\(1\\) | number of primal exponential cones |
+|  | `p` | numeric | \\(\ge 1\\) | vector of primal power cone parameters |
+|  | `gp` | list | \\(\ge 1\\) | list of named lists of two items, `a` : a numeric vector of at least 2 exponent terms in the product summing to 1, and `n` : an integer dimension of generalized power cone parameters |
 
 When the parameter `strict_cone_order` is `FALSE`, one can specify the
 cones in the order they appear in the `A` matrix. The `cones` argument
@@ -150,7 +150,7 @@ clarabel(A = A, b = b, q = obj, cones = cone, control = control)
 #> [1] 2
 #> 
 #> $solve_time
-#> [1] 0.000155875
+#> [1] 3.45e-05
 #> 
 #> $iterations
 #> [1] 0
@@ -199,7 +199,7 @@ clarabel(A = A, b = b, q = obj, cones = cone, control = control)
 #> [1] 1
 #> 
 #> $info$solve_time
-#> [1] 0.000155875
+#> [1] 3.45e-05
 #> 
 #> $info$iterations
 #> [1] 0

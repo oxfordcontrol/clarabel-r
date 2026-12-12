@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">clarabel</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,6 +32,14 @@
       <small>Source: <a href="https://github.com/oxfordcontrol/clarabel-r/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.11.4" id="clarabel-0114">clarabel 0.11.4<a class="anchor" aria-label="anchor" href="#clarabel-0114"></a></h2>
+<ul><li>Windows: link against <code>synchronization</code>, which Rust 1.100 needs; the package failed to build there without it.</li>
+<li>WebAssembly (webR): the package now builds and passes its tests.</li>
+<li>Semidefinite programs: Fortran’s hidden string lengths are now passed to R’s BLAS and LAPACK. The bundled <code>Clarabel.rs</code> is v0.11.1 with this one change on top, proposed upstream as <a href="https://github.com/oxfordcontrol/Clarabel.rs/pull/253" class="external-link uri">https://github.com/oxfordcontrol/Clarabel.rs/pull/253</a>.</li>
+<li>Upgraded the <code>savvy</code> crate from 0.9.2 to 0.11.0 and <code>r-src</code> to the 0.2.3 release on crates.io.</li>
+<li>Rust 1.82 or later is now required, which the dependency crates already needed.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.11.3" id="clarabel-0113">clarabel 0.11.3<a class="anchor" aria-label="anchor" href="#clarabel-0113"></a></h2><p class="text-muted">CRAN release: 2026-08-23</p>
 <ul><li>
