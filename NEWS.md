@@ -1,3 +1,8 @@
+# clarabel (development version)
+
+- The package now installs when R's compiler is run through a launcher,
+  as in `CC = ccache gcc`.
+
 # clarabel 0.11.4
 
 - Windows: link against `synchronization`, which Rust 1.100 needs; the

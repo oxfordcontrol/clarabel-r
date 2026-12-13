@@ -6,7 +6,17 @@ if [ "$(uname)" = "Emscripten" ]; then
   TARGET="wasm32-unknown-emscripten"
 fi
 
-CC_ALONE=`$R_HOME/bin/R CMD config CC | awk '{print $1}'`
+# R's CC can carry a compiler launcher in front ("ccache gcc") and flags
+# behind ("gcc -std=gnu23"). rustc is given the compiler alone as its linker:
+# skip the launchers that the Rust cc crate also recognizes and take the
+# first word after them.
+CC_ALONE=""
+for word in `"${R_HOME}/bin/R" CMD config CC`; do
+  case "${word##*/}" in
+    ccache|sccache|distcc|icecc|cachepot|buildcache) ;;
+    *) CC_ALONE="${word}"; break ;;
+  esac
+done
 
 # Detect macOS deployment target for Rust cc crate.
 # The cc crate defaults to the SDK version (via xcrun --show-sdk-version)
